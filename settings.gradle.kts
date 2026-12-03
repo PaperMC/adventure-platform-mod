@@ -26,8 +26,8 @@ pluginManagement {
 plugins {
   id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
   id("net.kyori.indra.publishing.central") version "4.1.0"
-  id("net.fabricmc.fabric-loom-repositories") version "1.19.4"
-  id("net.neoforged.moddev.repositories") version "2.0.148"
+  id("net.fabricmc.fabric-loom-repositories") version "1.19.7"
+  id("net.neoforged.moddev.repositories") version "2.0.149"
 }
 
 rootProject.name = "adventure-platform-mod-parent"
@@ -50,7 +50,7 @@ dependencyResolutionManagement {
 
   versionCatalogs {
     create("fabricApiLibs") {
-      from("net.fabricmc.fabric-api:fabric-api-catalog:0.167.1+26.4")
+      from("net.fabricmc.fabric-api:fabric-api-catalog:0.168.1+26.4")
     }
   }
 }
