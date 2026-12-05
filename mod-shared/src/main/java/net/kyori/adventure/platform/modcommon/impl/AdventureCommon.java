@@ -107,7 +107,7 @@ public final class AdventureCommon {
       final String key = translatable.key();
       for (final Translator registry : GlobalTranslator.translator().sources()) {
         if (registry.canTranslate(key, Locale.getDefault())) {
-          consumer.accept(GlobalTranslator.render(translatable, Locale.getDefault()));
+          consumer.accept(GlobalTranslator.render(translatable.children(List.of()), Locale.getDefault()));
           return;
         }
       }
