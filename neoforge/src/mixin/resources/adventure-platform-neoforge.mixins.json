@@ -2,8 +2,6 @@
   "package": "net.kyori.adventure.platform.neoforge.impl.mixin",
   "parent": "adventure-platform-mod-shared.parent.mixins.json",
   "mixins": [
-    "minecraft.commands.CommandsMixin",
-    "minecraft.server.players.PlayerListMixin",
-    "neoforge.CommandHelperMixin"
+    "minecraft.server.players.PlayerListMixin"
   ]
 }

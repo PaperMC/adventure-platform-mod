@@ -50,7 +50,7 @@ dependencyResolutionManagement {
 
   versionCatalogs {
     create("fabricApiLibs") {
-      from("net.fabricmc.fabric-api:fabric-api-catalog:0.168.1+26.4")
+      from("net.fabricmc.fabric-api:fabric-api-catalog:0.169.2+26.4")
     }
   }
 }
@@ -69,7 +69,6 @@ findProject(":test-resources")?.projectDir = file("mod-shared/test-resources")
 // Fabric
 includeAndRename("fabric")
 
-// TODO(26.4): re-enable once NeoForge publishes 26.4 builds
-// includeAndRename("neoforge")
-// includeAndRename("adventure-platform-neoforge:tester", "neoforge-tester")
-// includeAndRename("adventure-platform-neoforge:services", "neoforge-services")
+includeAndRename("neoforge")
+includeAndRename("adventure-platform-neoforge:tester", "neoforge-tester")
+includeAndRename("adventure-platform-neoforge:services", "neoforge-services")

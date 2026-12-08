@@ -289,7 +289,7 @@ sourceSets.main {
 
     modMenu { library() }
 
-    depends("minecraft", "~26.4-")
+    depends("minecraft", "~26.4")
     depends("fabricloader", fabricLoaderRequirement)
     depends("fabric-api-base", "*")
     depends("fabric-command-api-v2", "*")
