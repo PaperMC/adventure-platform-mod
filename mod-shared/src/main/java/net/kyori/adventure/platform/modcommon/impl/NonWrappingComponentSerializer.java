@@ -60,8 +60,10 @@ public final class NonWrappingComponentSerializer implements ComponentSerializer
     }
 
     final RegistryOps<Object> ops = this.holderProvider.get().createSerializationContext(JavaOps.INSTANCE);
-    return AdventureCodecs.COMPONENT_CODEC.parse(ops, ComponentSerialization.CODEC.encodeStart(ops, input).getOrThrow(IllegalStateException::new))
-      .getOrThrow(IllegalStateException::new);
+    final Object encoded = ComponentSerialization.CODEC.encodeStart(ops, input)
+      .getOrThrow(error -> new IllegalStateException("Failed to encode Minecraft Component: " + input + "; " + error));
+    return AdventureCodecs.COMPONENT_CODEC.parse(ops, encoded)
+      .getOrThrow(error -> new IllegalStateException("Failed to decode to Adventure Component: " + encoded + "; " + error));
   }
 
   @Override
@@ -70,8 +72,10 @@ public final class NonWrappingComponentSerializer implements ComponentSerializer
     final net.minecraft.network.chat.Component mutableComponent;
     try {
       final RegistryOps<Object> ops = this.holderProvider.get().createSerializationContext(JavaOps.INSTANCE);
-      mutableComponent = ComponentSerialization.CODEC.parse(ops, AdventureCodecs.COMPONENT_CODEC.encodeStart(ops, component).getOrThrow(IllegalStateException::new))
-        .getOrThrow(IllegalStateException::new);
+      final Object encoded = AdventureCodecs.COMPONENT_CODEC.encodeStart(ops, component)
+        .getOrThrow(error -> new IllegalStateException("Failed to encode Adventure Component: " + component + "; " + error));
+      mutableComponent = ComponentSerialization.CODEC.parse(ops, encoded)
+        .getOrThrow(error -> new IllegalStateException("Failed to decode to Minecraft Component: " + encoded + "; " + error));
     } finally {
       BYPASS_IS_ALLOWED_FROM_SERVER.set(false);
     }
