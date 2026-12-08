@@ -1,4 +1,5 @@
 pluginManagement {
+  includeBuild("build-logic")
   repositories {
     maven("https://repo.papermc.io/repository/maven-snapshots/") {
       name = "papermcSnapshots"

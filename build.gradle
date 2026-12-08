@@ -1,4 +1,6 @@
 plugins {
   id 'java'
   alias(libs.plugins.ideaExt)
+  // Load the convention plugins once on the root classpath so sibling projects share their classes
+  id 'mod-publishing-conventions' apply false
 }

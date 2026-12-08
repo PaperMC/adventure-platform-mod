@@ -1,6 +1,7 @@
 plugins {
   id("net.neoforged.moddev")
   id("base-conventions")
+  id("unstable-adventure-conventions")
 }
 
 neoForge {
@@ -34,5 +35,3 @@ dependencies {
   jarJar(project(":adventure-platform-neoforge"))
   checkstyle(libs.stylecheck)
 }
-
-configureUnstableAdventureStrategy()

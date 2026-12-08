@@ -1,5 +1,6 @@
 plugins {
   id("base-conventions")
+  id("unstable-adventure-conventions")
 }
 
 val jarInJar = configurations.create("jarInJar")
@@ -43,5 +44,3 @@ dependencies {
 
   checkstyle(libs.stylecheck)
 }
-
-configureUnstableAdventureStrategy()
