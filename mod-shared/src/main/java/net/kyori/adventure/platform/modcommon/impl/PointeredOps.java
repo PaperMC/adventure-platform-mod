@@ -24,6 +24,8 @@
 package net.kyori.adventure.platform.modcommon.impl;
 
 import com.mojang.serialization.DynamicOps;
+import io.netty.buffer.ByteBuf;
+import net.kyori.adventure.platform.modcommon.impl.server.FriendlyByteBufBridge;
 import net.kyori.adventure.pointer.Pointered;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.DelegatingOps;
@@ -69,6 +71,18 @@ public interface PointeredOps {
     } else {
       return new Delegating<>(ops, pointered);
     }
+  }
+
+  /**
+   * Attach the receiver of a packet buffer to the given ops, if the buffer knows its receiver.
+   *
+   * @param ops the ops
+   * @param buf the buffer being written to
+   * @param <T> the ops type
+   * @return ops carrying the receiver of the buffer
+   */
+  static <T> DynamicOps<T> withRecipient(final DynamicOps<T> ops, final ByteBuf buf) {
+    return buf instanceof FriendlyByteBufBridge bridge ? withPointered(ops, bridge.adventure$recipient()) : ops;
   }
 
   final class Delegating<T> extends DelegatingOps<T> implements PointeredOps {

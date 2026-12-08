@@ -2,6 +2,8 @@
   "package": "net.kyori.adventure.platform.neoforge.impl.mixin",
   "parent": "adventure-platform-mod-shared.parent.mixins.json",
   "mixins": [
+    "minecraft.network.codec.ByteBufCodecs_FromCodecMixin",
+    "minecraft.network.codec.ByteBufCodecs_FromCodecWithRegistriesMixin",
     "minecraft.server.players.PlayerListMixin"
   ]
 }

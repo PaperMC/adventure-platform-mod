@@ -10,8 +10,6 @@
     "minecraft.network.chat.ComponentSerializationMixin",
     "minecraft.network.chat.MutableComponentMixin",
     "minecraft.network.chat.PlayerChatMessageMixin",
-    "minecraft.network.codec.ByteBufCodecs_FromCodecMixin",
-    "minecraft.network.codec.ByteBufCodecs_FromCodecWithRegistriesMixin",
     "minecraft.resources.IdentifierMixin",
     "minecraft.resources.ResourceKeyMixin",
     "minecraft.server.MinecraftServerMixin",

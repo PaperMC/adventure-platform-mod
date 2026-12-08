@@ -21,22 +21,22 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package net.kyori.adventure.platform.modcommon.impl.mixin.minecraft.network.codec;
+package net.kyori.adventure.platform.fabric.impl.mixin.minecraft.network.codec;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.DynamicOps;
+import io.netty.buffer.ByteBuf;
 import net.kyori.adventure.platform.modcommon.impl.PointeredOps;
-import net.kyori.adventure.platform.modcommon.impl.server.FriendlyByteBufBridge;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-// The stream codec created by ByteBufCodecs.fromCodecWithRegistries(Codec, Supplier)
-@Mixin(targets = "net.minecraft.network.codec.ByteBufCodecs$20")
-public abstract class ByteBufCodecs_FromCodecWithRegistriesMixin {
+// The stream codec created by ByteBufCodecs.fromCodec(DynamicOps, Codec)
+// The anonymous class number differs between loaders, so each loader targets its own.
+@Mixin(targets = "net.minecraft.network.codec.ByteBufCodecs$19")
+public abstract class ByteBufCodecs_FromCodecMixin {
   @ModifyArg(method = "encode", at = @At(value = "INVOKE", target = "Lcom/mojang/serialization/Codec;encodeStart(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;"))
-  private DynamicOps<?> adventure$attachRecipient(final DynamicOps<?> ops, @Local(argsOnly = true) final RegistryFriendlyByteBuf output) {
-    return output instanceof FriendlyByteBufBridge bridge ? PointeredOps.withPointered(ops, bridge.adventure$recipient()) : ops;
+  private DynamicOps<?> adventure$attachRecipient(final DynamicOps<?> ops, @Local(argsOnly = true) final ByteBuf output) {
+    return PointeredOps.withRecipient(ops, output);
   }
 }

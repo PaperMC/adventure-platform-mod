@@ -1,4 +1,9 @@
 classTweaker v1 official
+
+# Access widening
+# Keep the access widening in sync with:
+#   - mod-shared/src/main/resources/META-INF/accesstransformer.cfg
+#   - neoforge/src/main/resources/META-INF/accesstransformer.cfg
 accessible field net/minecraft/network/chat/contents/TranslatableContents PRIMITIVE_ARG_CODEC Lcom/mojang/serialization/Codec;
 accessible class net/minecraft/world/item/component/ResolvableProfile$Partial
 accessible method net/minecraft/world/item/component/ResolvableProfile$Partial <init> (Ljava/util/Optional;Ljava/util/Optional;Lcom/mojang/authlib/properties/PropertyMap;)V
@@ -6,6 +11,7 @@ accessible field net/minecraft/world/item/component/ResolvableProfile$Partial MA
 accessible method net/minecraft/resources/RegistryOps <init> (Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/core/HolderGetter$Provider;)V
 accessible field net/minecraft/resources/RegistryOps getterProvider Lnet/minecraft/core/HolderGetter$Provider;
 
+# Interface injection
 transitive-inject-interface net/minecraft/commands/CommandSourceStack net/kyori/adventure/platform/modcommon/AdventureCommandSourceStack
 transitive-inject-interface net/minecraft/world/entity/Entity net/kyori/adventure/sound/Sound$Emitter
 transitive-inject-interface net/minecraft/world/entity/Entity net/kyori/adventure/platform/modcommon/EntityHoverEventSource

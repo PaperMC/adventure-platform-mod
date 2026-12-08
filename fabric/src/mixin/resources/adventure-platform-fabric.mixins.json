@@ -7,6 +7,8 @@
     "minecraft.commands.ArgumentUtilsMixin",
     "minecraft.commands.SuggestionBoxMixin",
     "minecraft.commands.arguments.SerializableArgumentTypesMixin",
+    "minecraft.network.codec.ByteBufCodecs_FromCodecMixin",
+    "minecraft.network.codec.ByteBufCodecs_FromCodecWithRegistriesMixin",
     "minecraft.server.level.ServerPlayerMixin",
     "minecraft.server.players.PlayerListMixin"
   ]

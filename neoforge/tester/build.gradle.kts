@@ -35,3 +35,8 @@ dependencies {
   jarJar(project(":adventure-platform-neoforge"))
   checkstyle(libs.stylecheck)
 }
+
+// ModDevGradle doesn't forward standard input to its run tasks, which the dedicated server needs for console commands
+tasks.withType<JavaExec>().configureEach {
+  standardInput = System.`in`
+}
