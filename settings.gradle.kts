@@ -28,7 +28,7 @@ plugins {
   id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
   id("net.kyori.indra.publishing.central") version "4.1.0"
   id("net.fabricmc.fabric-loom-repositories") version "1.19.7"
-  id("net.neoforged.moddev.repositories") version "2.0.149"
+  id("net.neoforged.moddev.repositories") version "2.0.150"
 }
 
 rootProject.name = "adventure-platform-mod-parent"
