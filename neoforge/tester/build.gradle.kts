@@ -1,5 +1,6 @@
 plugins {
   id("net.neoforged.moddev")
+  alias(libs.plugins.resourceFactory)
   id("base-conventions")
   id("unstable-adventure-conventions")
 }
@@ -23,6 +24,25 @@ neoForge {
       sourceSet(sourceSets.main.get())
       sourceSet(project(":test-resources").sourceSets.main.get())
     }
+  }
+}
+
+sourceSets.main {
+  resourceFactory.neoForgeModsToml {
+    loaderVersion = "[4,)"
+    mitLicense()
+    mod("adventure_platform_neoforge_tester") {
+      version = project.version.toString()
+      displayName = "adventure-platform-neoforge-tester"
+      authors = "zml"
+      description = "Manual testing mod for adventure-platform-neoforge"
+      dependencies {
+        required("neoforge", "[${libs.versions.neoforge.get()},)")
+        required("minecraft", "[${libs.versions.minecraft.get()},)")
+        required("adventure_platform_neoforge", "*") { after() }
+      }
+    }
+    mixin("adventure-platform-neoforge-tester.mixins.json")
   }
 }
 

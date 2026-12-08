@@ -1,5 +1,6 @@
 plugins {
   id("net.neoforged.moddev")
+  alias(libs.plugins.resourceFactory)
   id("mod-publishing-conventions")
 }
 
@@ -60,12 +61,27 @@ sourceSets {
   }
 }
 
-tasks {
-  processResources {
-    val props = mapOf("version" to project.version)
-    inputs.properties(props)
-    filesMatching("META-INF/neoforge.mods.toml") {
-      expand(props)
+sourceSets.main {
+  resourceFactory.neoForgeModsToml {
+    loaderVersion = "[4,)"
+    mitLicense()
+    conventionMod("adventure_platform_neoforge") {
+      displayName = "adventure-platform-neoforge"
+      description = "Integration between the adventure library and Minecraft: Java Edition, using the NeoForge modding system"
+      authors = "kashike, zml, Luck, Electroid, and jmp"
+      displayUrl = providers.gradleProperty("repositoryUrl").get()
+      modUrl = providers.gradleProperty("modrinthUrl").get()
+      logoFile = "logo.png"
+      logoBlur = false
+      dependencies {
+        required("neoforge", "[${libs.versions.neoforge.get()},)")
+        required("minecraft", "[26.4,26.5)")
+      }
     }
+    issueTrackerUrl = providers.gradleProperty("issuesUrl").get()
+    mixin("adventure-platform-mod-shared.accessor.mixins.json")
+    mixin("adventure-platform-mod-shared.mixins.json")
+    mixin("adventure-platform-mod-shared.client.mixins.json")
+    mixin("adventure-platform-neoforge.mixins.json")
   }
 }

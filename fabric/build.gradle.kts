@@ -264,10 +264,12 @@ sourceSets.main {
     author("zml")
     author("Luck")
     author("Electroid")
+    author("jmp")
+    description = "Integration between the adventure library and Minecraft: Java Edition, using the Fabric modding system"
     contact {
-      homepage = "https://github.com/PaperMC/adventure-platform-fabric"
-      issues = "https://github.com/PaperMC/adventure-platform-fabric/issues"
-      sources = "https://github.com/PaperMC/adventure-platform-fabric"
+      homepage = providers.gradleProperty("repositoryUrl").get()
+      issues = providers.gradleProperty("issuesUrl").get()
+      sources = providers.gradleProperty("repositoryUrl").get()
     }
     mitLicense()
     icon("assets/adventure-platform-fabric/logo.png")
@@ -287,7 +289,15 @@ sourceSets.main {
     mixin("adventure-platform-fabric.client.mixins.json") { environment = Environment.CLIENT }
     mixin("adventure-platform-mod-shared.client.mixins.json") { environment = Environment.CLIENT }
 
-    modMenu { library() }
+    modMenu {
+      library()
+      builtInLinks {
+        modrinth(providers.gradleProperty("modrinthUrl").get())
+        githubReleases(providers.gradleProperty("releasesUrl").get())
+        discord(providers.gradleProperty("discordUrl").get())
+        wiki(providers.gradleProperty("docsUrl").get())
+      }
+    }
 
     depends("minecraft", "~26.4")
     depends("fabricloader", fabricLoaderRequirement)
@@ -303,9 +313,9 @@ testmod.resourceFactory.fabricModJson {
   description.unsetConvention()
   author("zml")
   contact {
-    homepage = "https://github.com/KyoriPowered/adventure-platform-fabric"
-    issues = "https://github.com/KyoriPowered/adventure-platform-fabric/issues"
-    sources = "https://github.com/KyoriPowered/adventure-platform-fabric"
+    homepage = providers.gradleProperty("repositoryUrl").get()
+    issues = providers.gradleProperty("issuesUrl").get()
+    sources = providers.gradleProperty("repositoryUrl").get()
   }
   mitLicense()
   mainEntrypoint("net.kyori.adventure.platform.test.fabric.AdventureFabricTester")
