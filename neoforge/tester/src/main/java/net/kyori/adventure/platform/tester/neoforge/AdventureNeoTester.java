@@ -116,7 +116,11 @@ public class AdventureNeoTester {
   private static final TextColor COLOR_RESPONSE = color(0x22EE99);
 
   private final Map<UUID, BossBar> greetingBars = new HashMap<>();
-  private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+  private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(runnable -> {
+    final Thread thread = new Thread(runnable, "adventure-tester");
+    thread.setDaemon(true); // don't keep the JVM alive after the server stops
+    return thread;
+  });
   private @Nullable MinecraftServerAudiences platform;
 
   private static final ChatType ADVENTURE_BROADCAST = net.kyori.adventure.chat.ChatType.chatType(advKey("broadcast"));
